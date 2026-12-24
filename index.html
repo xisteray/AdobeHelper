@@ -181,35 +181,40 @@
 
     <section class="download-box">
       <div class="version-info">
-        目前最新版本：<strong id="version-tag">v1.0.0</strong>
+        目前最新版本：<strong id="version-tag">v1.1.0</strong>
         <span id="release-date">（更新日期：2026-12-24）</span>
       </div>
-      <a id="download-btn" class="btn-download" href="#" download>
+      <a id="download-btn" class="btn-download" href="https://github.com/xisteray/AdobeHelper/releases/latest">
         下載 Windows 版 (.exe)
       </a>
       <p class="meta-note">
-        支援 Windows 10 / 11（64-bit）・程式內建自動檢查更新功能
+        支援 Windows 10 / 11（64-bit）・程式內建自動檢查更新功能（不影響本機資料庫）
       </p>
     </section>
 
     <section class="features">
       <div class="feature-card">
-        <h3>⚡ 效果參數速查</h3>
-        <p>分類整理常用 Illustrator 與 Photoshop 效果步驟與數值，支援關鍵字搜尋與滑鼠懸停即時預覽。</p>
+        <h3>⚡ 113 筆效果速查與一鍵套用</h3>
+        <p>完整收錄 AI / PS 常用效果與實用網站，具備 113 組專屬 Before / After 懸停預覽，並支援一鍵套用與取消套用到 PS / AI。</p>
       </div>
       <div class="feature-card">
-        <h3>🎨 自動轉紋理圖</h3>
-        <p>拖曳任意圖片即可在本地完成去色高對比、光影均勻化與無縫平鋪處理，一鍵複製或拖進畫布使用。</p>
+        <h3>🎨 自動轉無縫紋理圖</h3>
+        <p>拖曳任意圖片即可在本地完成去色高對比、光影均勻化與無縫平鋪處理，支援 2×2 檢視並一鍵複製或拖進畫布。</p>
       </div>
       <div class="feature-card">
-        <h3>🔒 純本地隱私保護</h3>
-        <p>不設外部伺服器，自訂資料庫路徑（可搭配個人雲端硬碟同步），你的私有紋理只有自己存取得到。</p>
+        <h3>🖼 參考圖庫（支援影片與本機 AI）</h3>
+        <p>支援網頁直接拖曳、Ctrl+V 貼上、GIF 與 MP4/WebM/MOV 懸停預覽、作者右下角標記，以及純離線 CLIP 自動分類。</p>
+      </div>
+      <div class="feature-card">
+        <h3>📁 我的作品集與絕對隱私</h3>
+        <p>新增「我的作品」分頁，自動依年月時間軸整理創作歷程；所有檔案僅存於個人 Vault 資料夾，絕不上傳雲端或用於訓練。</p>
       </div>
     </section>
 
     <section class="changelog">
       <h2>版本更新紀錄</h2>
       <ul id="changelog-list">
+        <li><strong>v1.1.0</strong>：新增 113 筆專屬效果懸停預覽、PS / AI 一鍵套用與取消套用、參考圖庫網頁拖曳／影片播放／作者標記／純本機離線 CLIP AI 自動分類，以及全新第四分頁「我的作品集（時間軸）」。</li>
         <li><strong>v1.0.0</strong>：初始版本發布，包含 AI / PS 雙層效果分類、滑鼠懸停預覽、自動轉紋理與本機路徑選擇精靈。</li>
       </ul>
     </section>
@@ -227,10 +232,10 @@
      * 若你尚未連接 GitHub Releases，可以直接修改這裡的版本號與下載網址：
      */
     const MANUAL_CONFIG = {
-      version: "v1.0.0",
+      version: "v1.1.0",
       date: "2026-12-24",
-      downloadUrl: "https://example.com/AdobeHelper-Setup-1.0.0.exe",
-      githubRepo: "xisteray/AdobeHelper" // 例如填入 "你的帳號/AdobeHelper"，就會自動從 GitHub Releases 抓最新版！
+      downloadUrl: "https://github.com/xisteray/AdobeHelper/releases/latest",
+      githubRepo: "xisteray/AdobeHelper"
     };
 
     document.getElementById("version-tag").textContent = MANUAL_CONFIG.version;
