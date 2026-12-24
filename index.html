@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdobeHelper — Illustrator & Photoshop 離線輔助小工具</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --border: #2a2f3a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .download-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .version-info {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .version-info strong {
+      color: var(--success);
+    }
+
+    .btn-download {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-download:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .meta-note {
+      margin-top: 0.9rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .changelog {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .changelog h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .changelog ul {
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .changelog li {
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer p {
+      margin-bottom: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Windows 本機離線工具・免費使用</div>
+      <h1>AdobeHelper</h1>
+      <p class="subtitle">
+        專為 Illustrator 與 Photoshop 設計流程打造的置頂輔助小工具。
+        內建常用效果參數速查、自動轉無縫紋理，所有檔案皆保留於你的本機電腦，絕不上傳雲端。
+      </p>
+    </header>
+
+    <section class="download-box">
+      <div class="version-info">
+        目前最新版本：<strong id="version-tag">v1.0.0</strong>
+        <span id="release-date">（更新日期：2026-12-24）</span>
+      </div>
+      <a id="download-btn" class="btn-download" href="#" download>
+        下載 Windows 版 (.exe)
+      </a>
+      <p class="meta-note">
+        支援 Windows 10 / 11（64-bit）・程式內建自動檢查更新功能
+      </p>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <h3>⚡ 效果參數速查</h3>
+        <p>分類整理常用 Illustrator 與 Photoshop 效果步驟與數值，支援關鍵字搜尋與滑鼠懸停即時預覽。</p>
+      </div>
+      <div class="feature-card">
+        <h3>🎨 自動轉紋理圖</h3>
+        <p>拖曳任意圖片即可在本地完成去色高對比、光影均勻化與無縫平鋪處理，一鍵複製或拖進畫布使用。</p>
+      </div>
+      <div class="feature-card">
+        <h3>🔒 純本地隱私保護</h3>
+        <p>不設外部伺服器，自訂資料庫路徑（可搭配個人雲端硬碟同步），你的私有紋理只有自己存取得到。</p>
+      </div>
+    </section>
+
+    <section class="changelog">
+      <h2>版本更新紀錄</h2>
+      <ul id="changelog-list">
+        <li><strong>v1.0.0</strong>：初始版本發布，包含 AI / PS 雙層效果分類、滑鼠懸停預覽、自動轉紋理與本機路徑選擇精靈。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p><strong>免責聲明：</strong>本工具為個人開發之獨立輔助軟體，與 Adobe Inc. 無任何官方合作、授權或從屬關係。Illustrator 與 Photoshop 為 Adobe Inc. 之註冊商標。</p>
+      <p><strong>版權與隱私聲明：</strong>使用者須自行確保匯入本工具之圖片、紋理與參考圖具備合法使用權。本軟體不會收集或上傳任何個人檔案或圖片。</p>
+      <p>© 2026 AdobeHelper — Designed by Lam Ho Hin (xisteraydraw)</p>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * 【手動更新設定】
+     * 若你尚未連接 GitHub Releases，可以直接修改這裡的版本號與下載網址：
+     */
+    const MANUAL_CONFIG = {
+      version: "v1.0.0",
+      date: "2026-12-24",
+      downloadUrl: "https://example.com/AdobeHelper-Setup-1.0.0.exe",
+      githubRepo: "xisteray/AdobeHelper" // 例如填入 "你的帳號/AdobeHelper"，就會自動從 GitHub Releases 抓最新版！
+    };
+
+    document.getElementById("version-tag").textContent = MANUAL_CONFIG.version;
+    document.getElementById("release-date").textContent = `（更新日期：${MANUAL_CONFIG.date}）`;
+    document.getElementById("download-btn").href = MANUAL_CONFIG.downloadUrl;
+
+    // 若有填入 githubRepo，自動抓取 GitHub Releases 最新版本與 .exe 下載連結
+    if (MANUAL_CONFIG.githubRepo) {
+      fetch(`https://api.github.com/repos/${MANUAL_CONFIG.githubRepo}/releases/latest`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.tag_name) {
+            document.getElementById("version-tag").textContent = data.tag_name;
+          }
+          if (data.published_at) {
+            const d = data.published_at.split("T")[0];
+            document.getElementById("release-date").textContent = `（更新日期：${d}）`;
+          }
+          const exeAsset = (data.assets || []).find((a) => a.name.endsWith(".exe"));
+          if (exeAsset) {
+            document.getElementById("download-btn").href = exeAsset.browser_download_url;
+          }
+          if (data.body) {
+            const li = document.createElement("li");
+            li.innerHTML = `<strong>${data.tag_name}</strong>：${data.body.replace(/\n/g, " ")}`;
+            document.getElementById("changelog-list").prepend(li);
+          }
+        })
+        .catch(() => {
+          console.log("無法自動取得 GitHub 最新版本，維持顯示手動設定版本。");
+        });
+    }
+  </script>
+</body>
+</html>
