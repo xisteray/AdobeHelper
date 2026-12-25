@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1a20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AdobeHelper" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
+  <title>AdobeHelper Mobile</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="mobile-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">Ah</div>
+        <div>
+          <div class="brand-name">AdobeHelper</div>
+          <div id="sync-status" class="sync-status">尚未連線 Google Drive（離線模式）</div>
+        </div>
+      </div>
+      <button id="btn-top-sync" class="top-sync-btn" aria-label="同步">🔄 同步</button>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content">
+      <!-- ==================== TAB 1: MY WORKS ==================== -->
+      <section id="page-works" class="page active">
+        <div class="page-head">
+          <input id="works-search" class="search-input" type="search" placeholder="搜尋作品標題、日期或備註..." />
+          <div class="chip-row" id="works-cat-chips"></div>
+        </div>
+        <div id="works-container" class="content-pad"></div>
+      </section>
+
+      <!-- ==================== TAB 2: CAMERA TO TEXTURE ==================== -->
+      <section id="page-textures" class="page">
+        <div class="page-head">
+          <div class="cta-row">
+            <label class="big-cta primary">
+              <span>📷 拍照新增紋理</span>
+              <input id="input-tex-camera" type="file" accept="image/*" capture="environment" hidden />
+            </label>
+            <label class="big-cta secondary">
+              <span>🖼 從相簿選取</span>
+              <input id="input-tex-album" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="sub-hint">拍完後於手機即時轉灰階高對比、均勻光影與無縫平鋪，自動存進 Google Drive 的 <code>textures/</code></div>
+        </div>
+        <div id="textures-grid" class="media-grid content-pad"></div>
+      </section>
+
+      <!-- ==================== TAB 3: CAMERA TO REFERENCE ==================== -->
+      <section id="page-references" class="page">
+        <div class="page-head">
+          <div class="cta-row">
+            <label class="big-cta primary">
+              <span>📷 拍照新增參考圖</span>
+              <input id="input-ref-camera" type="file" accept="image/*" capture="environment" hidden />
+            </label>
+            <label class="big-cta secondary">
+              <span>🖼 相簿選取</span>
+              <input id="input-ref-album" type="file" accept="image/*,video/*" hidden />
+            </label>
+          </div>
+          <div class="chip-row" id="refs-cat-chips"></div>
+        </div>
+        <div id="refs-grid" class="media-grid content-pad"></div>
+      </section>
+
+      <!-- ==================== TAB 4: EFFECTS LITE ==================== -->
+      <section id="page-effects" class="page">
+        <div class="page-head">
+          <div class="search-add-row">
+            <input id="effects-search" class="search-input" type="search" placeholder="搜尋 AI / PS 效果、路徑或數值..." />
+            <button id="btn-add-effect-mobile" class="btn btn-primary btn-sm">+ 靈感</button>
+          </div>
+          <div class="chip-row" id="effects-sw-chips">
+            <button class="chip active" data-sw="All">全部</button>
+            <button class="chip" data-sw="Illustrator">Illustrator</button>
+            <button class="chip" data-sw="Photoshop">Photoshop</button>
+            <button class="chip" data-sw="實用網站">實用網站</button>
+          </div>
+        </div>
+        <div id="effects-list" class="effects-list content-pad"></div>
+      </section>
+
+      <!-- ==================== TAB 5: SETTINGS & GOOGLE DRIVE ==================== -->
+      <section id="page-settings" class="page">
+        <div class="content-pad settings-stack">
+          <div class="card">
+            <h3>☁ Google Drive 私有雙端同步</h3>
+            <p class="card-desc">
+              本 App 採純前端 OAuth 直連您自己的 Google Drive（<strong>零第三方伺服器、絕不訓練 AI</strong>），與電腦版共用同一個 <code>AdobeHelperVault</code> 資料夾。
+            </p>
+
+            <div class="form-group">
+              <label for="cfg-client-id">Google OAuth Client ID</label>
+              <input id="cfg-client-id" type="text" value="493269724170-r8n41qttdbspb8o1ugrdnvipio7rsqjj.apps.googleusercontent.com" placeholder="貼上 xxx.apps.googleusercontent.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="cfg-vault-name">同步資料夾名稱（需與電腦版一致）</label>
+              <input id="cfg-vault-name" type="text" value="AdobeHelperVault" />
+            </div>
+
+            <div class="form-group">
+              <label for="cfg-scope">授權範圍（Scope）</label>
+              <select id="cfg-scope">
+                <option value="drive">完整讀寫個人雲端資料夾（推薦，可讀取電腦版已建立的 Vault）</option>
+                <option value="drive.file">僅限本 App 建立的檔案（drive.file）</option>
+              </select>
+            </div>
+
+            <div class="btn-row">
+              <button id="btn-google-login" class="btn btn-primary">登入並同步 Google Drive</button>
+              <button id="btn-google-logout" class="btn btn-ghost hidden">登出</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📦 離線快取（無網路時展示作品集）</h3>
+            <p id="cache-stats" class="card-desc">目前本機離線快取：計算中...</p>
+            <div class="btn-row">
+              <button id="btn-cache-works" class="btn btn-secondary">預先下載全部作品離線快取</button>
+              <button id="btn-clear-cache" class="btn btn-danger">清除快取</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📖 Google Client ID 設定教學（3 分鐘）</h3>
+            <ol class="guide-list">
+              <li>前往 Google Cloud Console 建立專案，啟用 <strong>Google Drive API</strong>。</li>
+              <li>到「OAuth 同意畫面」選 <strong>外部 (External)</strong>，在「測試使用者」加入您自己的 Gmail。</li>
+              <li>到「憑證 → 建立憑證 → OAuth 用戶端 ID」，類型選 <strong>網頁應用程式</strong>。</li>
+              <li>在「已授權的 JavaScript 來源」填入：<code>https://xisteray.github.io</code></li>
+              <li>複製產生的 Client ID 貼到上方欄位，點「登入並同步」即可與電腦版互通！</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>📱 加到手機主畫面（像原生 App 一樣使用）</h3>
+            <ul class="guide-list">
+              <li><strong>iPhone (Safari)</strong>：開啟本網址 → 點底部「分享 ⬆」→ 選 <strong>「加入主畫面」</strong>。</li>
+              <li><strong>Android (Chrome)</strong>：開啟本網址 → 點右上角「⋮」→ 選 <strong>「安裝應用程式 / 加到主畫面」</strong>。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Tabs) -->
+    <nav class="bottom-nav" role="tablist">
+      <button class="nav-btn active" data-page="works">
+        <span class="nav-icon">🎨</span>
+        <span class="nav-label">作品集</span>
+      </button>
+      <button class="nav-btn" data-page="textures">
+        <span class="nav-icon">📷</span>
+        <span class="nav-label">紋理</span>
+      </button>
+      <button class="nav-btn" data-page="references">
+        <span class="nav-icon">🖼</span>
+        <span class="nav-label">參考圖</span>
+      </button>
+      <button class="nav-btn" data-page="effects">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-label">效果</span>
+      </button>
+      <button class="nav-btn" data-page="settings">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-label">設定</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: TEXTURE PROCESSOR ==================== -->
+  <div id="modal-texture" class="modal hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>自動轉紋理</h3>
+        <button class="icon-close" data-close="modal-texture">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="canvas-stage">
+          <canvas id="mob-tex-canvas" width="320" height="320"></canvas>
+        </div>
+        <div class="toggle-list">
+          <label class="switch-row">
+            <span>去色與高對比</span>
+            <input type="checkbox" id="mob-opt-gray" checked />
+          </label>
+          <label class="switch-row">
+            <span>自動均勻化光影 (High Pass)</span>
+            <input type="checkbox" id="mob-opt-light" checked />
+          </label>
+          <label class="switch-row">
+            <span>無縫平鋪 (Seamless Tile)</span>
+            <input type="checkbox" id="mob-opt-seamless" checked />
+          </label>
+          <label class="switch-row">
+            <span>2×2 無縫平鋪預覽</span>
+            <input type="checkbox" id="mob-opt-tile2x2" />
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="mob-tex-name">紋理檔名 (.png)</label>
+          <input id="mob-tex-name" type="text" placeholder="tex_20261225" />
+        </div>
+        <div class="btn-row">
+          <button id="btn-mob-tex-download" class="btn btn-secondary">存到手機</button>
+          <button id="btn-mob-tex-upload" class="btn btn-primary">上傳至 textures/</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UPLOAD REFERENCE ==================== -->
+  <div id="modal-ref-upload" class="modal hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>新增參考圖至雲端 Vault</h3>
+        <button class="icon-close" data-close="modal-ref-upload">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="ref-upload-preview" class="upload-preview-img" alt="預覽" />
+        <div class="form-group">
+          <label for="ref-up-cat">分類類別</label>
+          <select id="ref-up-cat"></select>
+        </div>
+        <div class="form-group">
+          <label for="ref-up-author">作者名稱（選填）</label>
+          <input id="ref-up-author" type="text" placeholder="例如：@artist_name" />
+        </div>
+        <div class="form-group">
+          <label for="ref-up-note">備註（選填）</label>
+          <input id="ref-up-note" type="text" placeholder="例如：海報配色靈感、霓虹光影" />
+        </div>
+        <button id="btn-ref-upload-submit" class="btn btn-primary btn-full">上傳至 references/ 並同步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD EFFECT IDEA ==================== -->
+  <div id="modal-add-effect" class="modal hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>記錄新效果／靈感</h3>
+        <button class="icon-close" data-close="modal-add-effect">&times;</button>
+      </div>
+      <form id="form-add-effect" class="modal-body">
+        <div class="form-group">
+          <label for="me-name">效果名稱 *</label>
+          <input id="me-name" type="text" required placeholder="例如：柔光顆粒海報" />
+        </div>
+        <div class="form-group">
+          <label for="me-sw">適用軟體</label>
+          <select id="me-sw">
+            <option value="Photoshop">Photoshop</option>
+            <option value="Illustrator">Illustrator</option>
+            <option value="實用網站">實用網站</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="me-path">操作路徑</label>
+          <input id="me-path" type="text" placeholder="濾鏡 > ..." />
+        </div>
+        <div class="form-group">
+          <label for="me-settings">建議數值</label>
+          <input id="me-settings" type="text" placeholder="半徑 8px / 不透明度 40%" />
+        </div>
+        <div class="form-group">
+          <label for="me-tips">技巧／靈感備註</label>
+          <textarea id="me-tips" rows="3" placeholder="記下靈感細節..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">儲存並同步至 effects.json</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN MEDIA VIEWER ==================== -->
+  <div id="modal-viewer" class="modal viewer-modal hidden">
+    <div class="viewer-bar">
+      <div class="viewer-title-wrap">
+        <div id="viewer-title" class="viewer-title"></div>
+        <div id="viewer-sub" class="viewer-sub"></div>
+      </div>
+      <button class="icon-close" data-close="modal-viewer">&times;</button>
+    </div>
+    <div class="viewer-stage">
+      <img id="viewer-img" alt="全螢幕檢視" />
+      <video id="viewer-video" class="hidden" controls playsinline></video>
+    </div>
+    <div id="viewer-notes" class="viewer-notes hidden"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./db.js"></script>
+  <script src="./drive-api.js"></script>
+  <script src="./texture-mobile.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
