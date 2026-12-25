@@ -1,0 +1,25 @@
+{
+  "name": "AdobeHelper Mobile",
+  "short_name": "AdobeHelper",
+  "description": "Adobe Illustrator & Photoshop 跨平台手機輔助工具（作品集、拍照轉紋理、參考圖與效果速查）",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141418",
+  "theme_color": "#1a1a20",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
